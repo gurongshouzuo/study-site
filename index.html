@@ -17,7 +17,7 @@ textarea,input,select{width:100%;padding:11px;border:1px solid #ccc;border-radiu
 .tag{display:inline-block;background:#e8f6f0;border-radius:999px;padding:3px 10px;margin:2px}
 small{color:#778} .stat{font-size:28px;font-weight:800;color:#0d2b5c}
 </style><meta property="og:title" content="AI学习工作台 · 大学生成长实验室"><meta property="og:description" content="资料阅读笔记出题错题闪卡复习计划整合"><meta property="og:type" content="website"><meta property="og:url" content="https://study.dxsczsys.com/"><link rel="canonical" href="https://study.dxsczsys.com/"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231d4ed8'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white'%3E学%3C/text%3E%3C/svg%3E"></head><body>
-<header><div><b>AI 学习工作台</b><div>大学生成长实验室 · 本地优先，资料不出浏览器</div></div><nav><a href="https://dxsczsys.com/">主站</a> · <a href="https://shijuan.dxsczsys.com/">试卷库</a> · <a href="https://word.dxsczsys.com/">单词</a> · <a href="https://tupu.dxsczsys.com/">知识图谱</a></nav></header>
+<header><div><b>AI 学习工作台</b><div>大学生成长实验室 · 本地优先，资料不出浏览器</div></div><nav class="s-core-nav"><a href="https://tupu.dxsczsys.com/">学习站·568知识点</a> · <a href="https://onebox.dxsczsys.com/">工具箱·34工具</a> · <a href="https://study.dxsczsys.com/">AI学习工作台</a> · <a href="https://dxsczsys.com/">主站</a> · <a href="https://shijuan.dxsczsys.com/">试卷库</a> · <a href="https://word.dxsczsys.com/">单词</a> · <a href="https://tupu.dxsczsys.com/">知识图谱</a></nav></header>
 <div class="wrap">
 <p>把全部学习资料整合一处：资料阅读、笔记、思维导图、出题、错题、闪卡、作文批改、复习计划、薄弱点。数据保存在当前浏览器 localStorage。</p>
 <div class="grid" id="stats"></div>
@@ -29,7 +29,7 @@ small{color:#778} .stat{font-size:28px;font-weight:800;color:#0d2b5c}
 <div class="card"><h3>导入我的资料</h3><p>粘贴文本自动整理成笔记要点</p><textarea id="importText" rows="4" placeholder="粘贴教材/讲义文本"></textarea><button class="btn" onclick="importNote()">整理成笔记</button></div>
 </div></section>
 
-<section><h2>🧠 思维导图 · 知识图谱</h2><div class="card"><p>275个知识点 · 324条先修关系 · 数学78节点数形结合</p><a class="btn" href="https://tupu.dxsczsys.com/">打开知识图谱</a> <a class="btn btn2" href="https://sim.dxsczsys.com/">虚拟实验室78实验</a> <a class="btn btn2" href="https://lab.dxsczsys.com/">高中实验台</a></div></section>
+<section><h2>🧠 思维导图 · 知识图谱</h2><div class="card"><p>568个知识点 · 617条先修关系 · 数学219节点数形结合</p><a class="btn" href="https://tupu.dxsczsys.com/">打开知识图谱</a> <a class="btn btn2" href="https://sim.dxsczsys.com/">虚拟实验室78实验</a> <a class="btn btn2" href="https://lab.dxsczsys.com/">高中实验台</a></div></section>
 
 <section><h2>✍️ 智能出题 · 试卷库</h2><div class="card"><p>12,648份试卷索引 · 省市学段科目年份 · 在线练习评分解析</p><a class="btn" href="https://shijuan.dxsczsys.com/">进入试卷库</a>
 <div class="row" style="margin-top:12px"><div><label>科目</label><select id="qSub"><option>数学</option><option>英语</option><option>语文</option><option>物理</option></select></div><div><label>难度</label><select id="qLv"><option>L1概念</option><option>L2计算</option><option>L3应用</option><option>L4综合</option></select></div></div>
@@ -54,9 +54,9 @@ small{color:#778} .stat{font-size:28px;font-weight:800;color:#0d2b5c}
 <script>
 const $=id=>document.getElementById(id);
 const store=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'[]'):localStorage.setItem(k,JSON.stringify(v));
-const links=[['主站','dxsczsys.com'],['工具箱34','onebox.dxsczsys.com'],['知识图谱275','tupu.dxsczsys.com'],['试卷库12648','shijuan.dxsczsys.com'],['单词38908','word.dxsczsys.com'],['虚拟实验室78','sim.dxsczsys.com'],['高中实验台','lab.dxsczsys.com'],['课堂工具箱','edu.dxsczsys.com'],['协议实验室','net.dxsczsys.com'],['娱乐实验台','play.dxsczsys.com'],['快闪','media.dxsczsys.com'],['ChatGPT教程','chatgpt.dxsczsys.com']];
+const links=[['主站','dxsczsys.com'],['工具箱34','onebox.dxsczsys.com'],['知识图谱568','tupu.dxsczsys.com'],['试卷库12648','shijuan.dxsczsys.com'],['单词38908','word.dxsczsys.com'],['虚拟实验室78','sim.dxsczsys.com'],['高中实验台','lab.dxsczsys.com'],['课堂工具箱','edu.dxsczsys.com'],['协议实验室','net.dxsczsys.com'],['娱乐实验台','play.dxsczsys.com'],['快闪','media.dxsczsys.com'],['ChatGPT教程','chatgpt.dxsczsys.com']];
 $('links').innerHTML=links.map(x=>`<div class="card"><h3>${x[0]}</h3><a class="btn" href="https://${x[1]}/">打开</a></div>`).join('');
-function renderStats(){const n=store('study-notes').length,w=store('study-wrongs').length;$('stats').innerHTML=[['资料','2份PDF+资料库'],['知识点','275'],['试卷索引','12,648'],['单词','38,908'],['我的笔记',n],['错题',w]].map(x=>`<div class="card"><div class="stat">${x[1]}</div>${x[0]}</div>`).join('')}
+function renderStats(){const n=store('study-notes').length,w=store('study-wrongs').length;$('stats').innerHTML=[['资料','2份PDF+资料库'],['知识点','568'],['试卷索引','12,648'],['单词','38,908'],['我的笔记',n],['错题',w]].map(x=>`<div class="card"><div class="stat">${x[1]}</div>${x[0]}</div>`).join('')}
 function importNote(){const t=$('importText').value.trim();if(!t)return alert('先粘贴文本');const pts=t.split(/[。\n]/).filter(Boolean).slice(0,8).map(s=>'• '+s.trim()).join('\n');$('noteTitle').value='导入资料要点';$('noteBody').value=pts;saveNote()}
 function saveNote(){const a=store('study-notes');a.unshift({t:$('noteTitle').value||'未命名',b:$('noteBody').value,d:new Date().toLocaleString()});store('study-notes',a);renderNotes();renderStats()}
 function renderNotes(){$('notes').innerHTML=store('study-notes').map(n=>`<p><b>${n.t}</b> <small>${n.d}</small><br>${n.b.replace(/\n/g,'<br>')}</p>`).join('')||'<p>暂无笔记</p>'}
