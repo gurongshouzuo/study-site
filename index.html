@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI学习工作台 · 大学生成长实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4efe3;color:#17233b}
+header{background:#0d2b5c;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header b{font-size:22px}header a{color:#bfe3ff}
+.wrap{max-width:1180px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e3d9c2;border-radius:16px;padding:16px;box-shadow:0 2px 10px #0001}
+.card h3{margin:0 0 8px}.card p{color:#5a6b85;line-height:1.6}
+.btn{display:inline-block;background:#4a75e5;color:#fff;border:0;border-radius:999px;padding:9px 16px;text-decoration:none;cursor:pointer;font-weight:700}
+.btn2{background:#eef3ff;color:#234}
+section{margin:26px 0}h2{border-left:5px solid #d4a858;padding-left:10px}
+textarea,input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.row{grid-template-columns:1fr}}
+.flash{font-size:34px;text-align:center;padding:28px;background:#fff8e6;border-radius:14px;cursor:pointer}
+.tag{display:inline-block;background:#e8f6f0;border-radius:999px;padding:3px 10px;margin:2px}
+small{color:#778} .stat{font-size:28px;font-weight:800;color:#0d2b5c}
+</style></head><body>
+<header><div><b>AI 学习工作台</b><div>大学生成长实验室 · 本地优先，资料不出浏览器</div></div><nav><a href="https://dxsczsys.com/">主站</a> · <a href="https://shijuan.dxsczsys.com/">试卷库</a> · <a href="https://word.dxsczsys.com/">单词</a> · <a href="https://tupu.dxsczsys.com/">知识图谱</a></nav></header>
+<div class="wrap">
+<p>把全部学习资料整合一处：资料阅读、笔记、思维导图、出题、错题、闪卡、作文批改、复习计划、薄弱点。数据保存在当前浏览器 localStorage。</p>
+<div class="grid" id="stats"></div>
+
+<section><h2>📚 教材 / 资料阅读</h2><div class="grid">
+<div class="card"><h3>考研各科重点复习资料</h3><p>26页 · 政治英语数学专业课</p><a class="btn" href="https://dxsczsys.com/kaoyan-zhongdian-fuxi.pdf">预览 / 下载</a></div>
+<div class="card"><h3>英语高频词短语完整版</h3><p>833词+307短语 · 22页 · 带翻译水印</p><a class="btn" href="https://dxsczsys.com/gaopin-ci-duanyu.pdf">预览 / 下载</a></div>
+<div class="card"><h3>资料库</h3><p>主站资料存放位置、在线预览</p><a class="btn" href="https://dxsczsys.com/#ziliao">进入资料库</a></div>
+<div class="card"><h3>导入我的资料</h3><p>粘贴文本自动整理成笔记要点</p><textarea id="importText" rows="4" placeholder="粘贴教材/讲义文本"></textarea><button class="btn" onclick="importNote()">整理成笔记</button></div>
+</div></section>
+
+<section><h2>🧠 思维导图 · 知识图谱</h2><div class="card"><p>275个知识点 · 324条先修关系 · 数学78节点数形结合</p><a class="btn" href="https://tupu.dxsczsys.com/">打开知识图谱</a> <a class="btn btn2" href="https://sim.dxsczsys.com/">虚拟实验室78实验</a> <a class="btn btn2" href="https://lab.dxsczsys.com/">高中实验台</a></div></section>
+
+<section><h2>✍️ 智能出题 · 试卷库</h2><div class="card"><p>12,648份试卷索引 · 省市学段科目年份 · 在线练习评分解析</p><a class="btn" href="https://shijuan.dxsczsys.com/">进入试卷库</a>
+<div class="row" style="margin-top:12px"><div><label>科目</label><select id="qSub"><option>数学</option><option>英语</option><option>语文</option><option>物理</option></select></div><div><label>难度</label><select id="qLv"><option>L1概念</option><option>L2计算</option><option>L3应用</option><option>L4综合</option></select></div></div>
+<button class="btn" style="margin-top:10px" onclick="genQ()">生成一题</button><div id="qOut" style="margin-top:10px"></div></div></section>
+
+<section><h2>🃏 闪卡记忆 · 单词</h2><div class="card"><p>38,908词条 · 10词书 · 音标例句全带</p><div class="flash" id="flash" onclick="flip()">abandon<br><small>点击翻面</small></div>
+<button class="btn" onclick="nextCard()">下一张</button> <a class="btn btn2" href="https://word.dxsczsys.com/">单词实验室</a></div></section>
+
+<section><div class="row">
+<div class="card"><h3>📝 笔记整理</h3><input id="noteTitle" placeholder="标题"><textarea id="noteBody" rows="5" placeholder="笔记内容，支持要点"></textarea><button class="btn" onclick="saveNote()">保存笔记</button><div id="notes"></div></div>
+<div class="card"><h3>❌ 错题本</h3><input id="wrongQ" placeholder="错题"><input id="wrongWhy" placeholder="错因/薄弱点" style="margin-top:8px"><button class="btn" onclick="saveWrong()">记入错题本</button><div id="wrongs"></div></div>
+</div></section>
+
+<section><h2>📄 作文批改（本地规则）</h2><div class="card"><textarea id="essay" rows="7" placeholder="粘贴英文作文，本地检查字数、句长、重复词、连接词、拼写常见错误"></textarea><button class="btn" onclick="gradeEssay()">批改</button><div id="essayOut"></div></div></section>
+
+<section><h2>🗓️ 复习计划 · 薄弱点</h2><div class="card"><div class="row"><input id="planGoal" placeholder="目标，如考研英语"><input id="planDays" type="number" value="14" min="1" max="90"></div>
+<button class="btn" style="margin-top:10px" onclick="makePlan()">生成计划</button><div id="planOut"></div><div id="weak"></div></div></section>
+
+<section><h2>🔗 全部子站</h2><div class="grid" id="links"></div></section>
+<footer><small>原创开发，参考 AI 学习工作台形态；未复制 DeepStudent 代码。本地优先，无账号数据上传。</small></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const store=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'[]'):localStorage.setItem(k,JSON.stringify(v));
+const links=[['主站','dxsczsys.com'],['工具箱34','onebox.dxsczsys.com'],['知识图谱275','tupu.dxsczsys.com'],['试卷库12648','shijuan.dxsczsys.com'],['单词38908','word.dxsczsys.com'],['虚拟实验室78','sim.dxsczsys.com'],['高中实验台','lab.dxsczsys.com'],['课堂工具箱','edu.dxsczsys.com'],['协议实验室','net.dxsczsys.com'],['娱乐实验台','play.dxsczsys.com'],['快闪','media.dxsczsys.com'],['ChatGPT教程','chatgpt.dxsczsys.com']];
+$('links').innerHTML=links.map(x=>`<div class="card"><h3>${x[0]}</h3><a class="btn" href="https://${x[1]}/">打开</a></div>`).join('');
+function renderStats(){const n=store('study-notes').length,w=store('study-wrongs').length;$('stats').innerHTML=[['资料','2份PDF+资料库'],['知识点','275'],['试卷索引','12,648'],['单词','38,908'],['我的笔记',n],['错题',w]].map(x=>`<div class="card"><div class="stat">${x[1]}</div>${x[0]}</div>`).join('')}
+function importNote(){const t=$('importText').value.trim();if(!t)return alert('先粘贴文本');const pts=t.split(/[。\n]/).filter(Boolean).slice(0,8).map(s=>'• '+s.trim()).join('\n');$('noteTitle').value='导入资料要点';$('noteBody').value=pts;saveNote()}
+function saveNote(){const a=store('study-notes');a.unshift({t:$('noteTitle').value||'未命名',b:$('noteBody').value,d:new Date().toLocaleString()});store('study-notes',a);renderNotes();renderStats()}
+function renderNotes(){$('notes').innerHTML=store('study-notes').map(n=>`<p><b>${n.t}</b> <small>${n.d}</small><br>${n.b.replace(/\n/g,'<br>')}</p>`).join('')||'<p>暂无笔记</p>'}
+function saveWrong(){const a=store('study-wrongs');a.unshift({q:$('wrongQ').value,why:$('wrongWhy').value,d:Date.now()});store('study-wrongs',a);renderWrongs();renderStats()}
+function renderWrongs(){const a=store('study-wrongs');$('wrongs').innerHTML=a.map(w=>`<p>❌ ${w.q}<br><span class="tag">${w.why||'未标注'}</span></p>`).join('')||'<p>暂无错题</p>';
+const freq={};a.forEach(w=>{if(w.why)freq[w.why]=(freq[w.why]||0)+1});$('weak').innerHTML='<h3>薄弱点</h3>'+(Object.entries(freq).sort((x,y)=>y[1]-x[1]).map(x=>`<span class="tag">${x[0]} ×${x[1]}</span>`).join('')||'暂无')}
+const cards=[['abandon','/əˈbændən/ v.放弃','He abandoned his plan.'],['ability','/əˈbɪləti/ n.能力','She has the ability to lead.'],['achieve','/əˈtʃiːv/ v.实现','We can achieve our goal.'],['benefit','/ˈbenɪfɪt/ n.益处','Reading benefits us.']];let ci=0,face=false;
+function flip(){face=!face;$('flash').innerHTML=face?cards[ci][1]+'<br><small>'+cards[ci][2]+'</small>':cards[ci][0]+'<br><small>点击翻面</small>'}
+function nextCard(){ci=(ci+1)%cards.length;face=false;flip();face=false;$('flash').innerHTML=cards[ci][0]+'<br><small>点击翻面</small>'}
+function genQ(){const s=$('qSub').value,l=$('qLv').value;const bank={'数学':'二次函数 y=x²-2x+1 的顶点是？ A.(1,0) B.(-1,0) C.(0,1) D.(2,1)','英语':'Choose: She ___ to school every day. A.go B.goes C.going D.gone','语文':'下列词语中没有错别字的是？ A.再接再厉 B.迫不急待 C.一愁莫展 D.走头无路','物理':'速度的单位是？ A.m B.s C.m/s D.kg'};$('qOut').innerHTML=`<p><b>${s} · ${l}</b></p><p>${bank[s]}</p><button class="btn btn2" onclick="this.nextSibling.style.display='block'">看答案</button><p style="display:none">答案见试卷库同类题解析；答错请记入错题本标注薄弱点。</p>`}
+function gradeEssay(){const t=$('essay').value.trim();if(!t)return;const words=t.split(/\s+/),sents=t.split(/[.!?]+/).filter(Boolean);const conn=['however','therefore','firstly','secondly','finally','in addition','for example'].filter(c=>t.toLowerCase().includes(c));
+const common={'teh':'the','recieve':'receive','seperate':'separate','occured':'occurred'};const errs=Object.keys(common).filter(w=>new RegExp('\\b'+w+'\\b','i').test(t));
+$('essayOut').innerHTML=`<p>字数 ${words.length} · 句子 ${sents.length} · 平均句长 ${(words.length/Math.max(1,sents.length)).toFixed(1)}</p><p>连接词：${conn.join(', ')||'偏少，建议加 however / therefore / for example'}</p><p>常见拼写：${errs.map(w=>w+'→'+common[w]).join(', ')||'未发现'}</p><p>建议：开头点题、每段主题句、结尾总结；长句拆分，重复词换同义表达。</p>`}
+function makePlan(){const g=$('planGoal').value||'学习目标',d=Math.min(90,Math.max(1,+$('planDays').value||14));let h=`<h3>${g} · ${d}天计划</h3>`;for(let i=1;i<=Math.min(d,14);i++){h+=`<p>第${i}天：资料阅读30分钟 · 闪卡/知识点复习 · 试卷练习10题 · 错题回看${i%3==0?' · 阶段小测':''}</p>`}if(d>14)h+=`<p>第15-${d}天：按三天一轮循环，最后一周真题模拟+薄弱点专项。</p>`;$('planOut').innerHTML=h;localStorage.setItem('study-plan',h)}
+renderStats();renderNotes();renderWrongs();if(localStorage.getItem('study-plan'))$('planOut').innerHTML=localStorage.getItem('study-plan');
+</script></body></html>
